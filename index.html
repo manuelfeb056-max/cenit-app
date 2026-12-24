@@ -501,7 +501,7 @@
       .roof-mark { width: 32px; height: 32px; margin: 0 12px 0 0; flex: none; }
       .rail nav { display: flex; justify-content: space-around; }
       .nav-link { min-width: 52px; min-height: 48px; }
-      .nav-link:nth-child(5), .nav-link:nth-child(6) { display: none; }
+      .nav-link:nth-child(5), .nav-link:nth-child(6), .nav-link:nth-child(7) { display: none; }
       .main { padding-bottom: 64px; }
       .content { padding-bottom: 96px; }
       .utility { position: static; }
@@ -591,6 +591,31 @@
     .focus-credit a{color:#fff}
     @media (max-width:980px){.rank-strip{grid-template-columns:1fr 1fr}}
     @media (max-width:680px){.rank-strip{grid-template-columns:1fr}.town-card img{height:220px}.logo-lockup{gap:14px}}
+
+    /* Selladores recomendados */
+    .sealer-card{position:relative;background:linear-gradient(130deg,#0b0e14 0%,#101a2c 58%,#0b0e14 100%);color:#f5f7fb;border:1px solid rgba(212,175,55,.55);border-radius:20px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.34),0 0 0 1px rgba(0,100,224,.16),0 0 44px rgba(0,100,224,.16)}
+    .sealer-card::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 300px at 92% -12%,rgba(0,100,224,.42),transparent 65%),radial-gradient(460px 240px at 0% 112%,rgba(212,175,55,.22),transparent 65%);pointer-events:none}
+    .sealer-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:clamp(28px,5vw,64px);padding:clamp(30px,4.5vw,54px);align-items:center}
+    .sealer-seal{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(212,175,55,.75);border-radius:999px;color:#e8c766;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+    .sealer-seal svg{width:17px;height:17px;flex:none}
+    .sealer-rank{color:rgba(245,247,251,.66);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 6px}
+    .sealer-name{font-size:clamp(44px,6vw,76px);line-height:.92}
+    .sealer-name em{font-style:normal;color:#e8c766}
+    .sealer-by{color:rgba(245,247,251,.78);font-size:18px;margin:12px 0 0}
+    .sealer-by b{color:#fff}
+    .sealer-desc{color:rgba(245,247,251,.78);font-size:17px;max-width:620px;margin:14px 0 0}
+    .sealer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .sealer-note{color:rgba(245,247,251,.58);font-size:13px;margin:14px 0 0;max-width:620px}
+    .sealer-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+    .sealer-stat{background:rgba(11,14,20,.72);padding:22px 20px}
+    .sealer-stat strong{display:block;font-family:var(--display);font-size:clamp(30px,3.6vw,44px);line-height:1;color:#fff}
+    .sealer-stat strong.gold{color:#e8c766}
+    .sealer-stat span{display:block;color:rgba(245,247,251,.68);font-size:13px;margin-top:7px}
+    .sealer-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+    .sealer-points li{display:flex;gap:10px;align-items:flex-start;color:rgba(245,247,251,.86);font-size:15px}
+    .sealer-points svg{width:19px;height:19px;flex:none;color:#2ee06f;margin-top:1px}
+    @media (max-width:860px){.sealer-inner{grid-template-columns:1fr}}
+    @media (max-width:480px){.sealer-stats{grid-template-columns:1fr}.sealer-actions .btn{width:100%}}
   </style>
 </head>
 <body>
@@ -603,6 +628,7 @@
         <a class="nav-link" href="#ranking" aria-label="Ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10h4v10m4 0V4h4v16m4 0v-6h-4"/></svg><span>Radar</span></a>
         <a class="nav-link" href="#territorio" aria-label="Territorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2Z"/><path d="M9 4v14m6-12v14"/></svg><span>Zonas</span></a>
         <a class="nav-link" href="#operacion" aria-label="Centro operativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/><path d="m4 8 6-4 6 7 4-3"/></svg><span>Operar</span></a>
+        <a class="nav-link" href="#recomendados" aria-label="Selladores recomendados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8"/><path d="M6 9.5V21h12V9.5"/><path d="m9.5 15 2 2 3.5-4"/></svg><span>Sellos</span></a>
         <a class="nav-link" href="#metodo" aria-label="Método"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><span>Método</span></a>
         <a class="nav-link" href="#planes" aria-label="Planes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v13H4zM7 4h10v3M4 11h16"/></svg><span>Planes</span></a>
       </nav>
@@ -822,6 +848,42 @@
               </div>
             </article>
           </div>
+        </section>
+
+        <section id="recomendados" aria-labelledby="sealers-title" class="reveal">
+          <div class="section-head">
+            <div class="section-index">Recomendados</div>
+            <div><h2 id="sealers-title">Selladores recomendados en Puerto Rico.</h2><p>CENIT recomienda selladores de techo confiables en la isla. Cada recomendado se presenta con su trayectoria y su evidencia pública, sin inventar datos.</p></div>
+          </div>
+          <article class="sealer-card" aria-labelledby="carlos-title">
+            <div class="sealer-inner">
+              <div>
+                <span class="sealer-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><path d="m9.2 10 2 2 3.6-4"/><path d="m8.5 15-1.8 6 5.3-2.6L17.3 21l-1.8-6"/></svg>Recomendado por CENIT</span>
+                <p class="sealer-rank">Primer recomendado · Sellado de techos</p>
+                <h3 class="sealer-name" id="carlos-title">Carlos <em>Handyman</em></h3>
+                <p class="sealer-by">by <b>Cordero Contractor LLC</b> · Isabela, Puerto Rico</p>
+                <p class="sealer-desc">Sellador de techos confiable en Puerto Rico, contratista certificado DACO y con trayectoria desde 2011. Su comunidad en Facebook supera los 72,000 seguidores: una señal pública de confianza construida trabajo a trabajo.</p>
+                <div class="sealer-actions">
+                  <a class="btn btn-gold" href="https://carloshandyman.pro" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>Visitar carloshandyman.pro</a>
+                  <a class="btn btn-ghost-dark" href="#ranking">Ver zonas del radar</a>
+                </div>
+                <p class="sealer-note">Dato de seguidores verificado en septiembre de 2026; la cifra puede variar. Confirma cotización, alcance y garantía directamente con el contratista antes de contratar.</p>
+              </div>
+              <div>
+                <div class="sealer-stats" aria-label="Datos de Carlos Handyman">
+                  <div class="sealer-stat"><strong class="gold">72,000+</strong><span>seguidores en Facebook · verificado sep 2026</span></div>
+                  <div class="sealer-stat"><strong>2011</strong><span>trayectoria desde ese año</span></div>
+                  <div class="sealer-stat"><strong>DACO</strong><span>contratista certificado</span></div>
+                  <div class="sealer-stat"><strong>Isabela</strong><span>base en Puerto Rico</span></div>
+                </div>
+                <ul class="sealer-points">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4.5 12.5 5 5 10-11"/></svg>Sellado de techos en Puerto Rico</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4.5 12.5 5 5 10-11"/></svg>Contratista certificado DACO</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4.5 12.5 5 5 10-11"/></svg>Comunidad de más de 72 mil seguidores en Facebook</li>
+                </ul>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section id="expansion" class="globe-band reveal" aria-labelledby="expansion-title">
@@ -1179,6 +1241,7 @@
           { id: 'ranking', label: 'RADAR' },
           { id: 'territorio', label: 'ZONAS' },
           { id: 'operacion', label: 'OPERACIÓN' },
+          { id: 'recomendados', label: 'RECOMENDADOS' },
           { id: 'expansion', label: 'EXPANSIÓN' },
           { id: 'planes', label: 'PLANES' },
           { id: 'metodo', label: 'MÉTODO' }
