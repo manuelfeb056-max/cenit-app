@@ -478,6 +478,24 @@
     .btn-ghost-dark:hover{background:rgba(0,100,224,.22);border-color:#3b82f6;color:#fff}
     .elite-note{color:rgba(245,247,251,.62);font-size:13px;margin:14px 0 0}
     .elite-feedback{min-height:22px;color:#2ee06f;font-weight:700;font-size:14px;margin:8px 0 0}
+    .install-guide{margin-top:20px;border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.05);border-radius:16px;padding:20px;transition:box-shadow .35s,border-color .35s}
+    .install-guide.flash{border-color:#e8c766;box-shadow:0 0 0 2px rgba(232,199,102,.55),0 0 38px rgba(201,162,39,.35)}
+    .install-guide-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .install-guide-head img{width:52px;height:52px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 20px rgba(0,100,224,.3)}
+    .install-guide-head h3{font-size:26px;line-height:1;color:#fff}
+    .install-guide-head p{margin:4px 0 0;color:rgba(245,247,251,.72);font-size:14px}
+    .install-platforms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .install-platform{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;background:rgba(11,14,20,.45)}
+    .install-platform.recommended{border-color:rgba(232,199,102,.75);background:rgba(201,162,39,.09)}
+    .install-platform h4{margin:0 0 12px;font-family:var(--display);font-size:20px;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .your-phone{display:none;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.05em;color:#171300;background:#e8c766;border-radius:999px;padding:3px 9px}
+    .install-platform.recommended .your-phone{display:inline-block}
+    .install-steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:12px}
+    .install-steps li{counter-increment:step;display:flex;gap:11px;align-items:flex-start;color:rgba(245,247,251,.86);font-size:15px}
+    .install-steps li::before{content:counter(step);flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#e8c766,#c9a227);color:#171300;font-weight:700;display:grid;place-items:center;font-size:14px;margin-top:1px}
+    .install-steps b{color:#fff}
+    .menu-dots{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border:1px solid rgba(255,255,255,.4);border-radius:7px;font-weight:700;color:#fff;vertical-align:-7px}
+    @media (max-width:680px){.install-platforms{grid-template-columns:1fr}.install-guide{padding:16px}}
     .phone{justify-self:center;width:min(280px,82vw);background:#111722;border:1px solid rgba(255,255,255,.18);border-radius:36px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.04);transform:rotate(2deg)}
     .phone-screen{background:#f7f8fa;color:#16181c;border-radius:26px;overflow:hidden;padding:18px 16px 20px}
     .phone-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:700;letter-spacing:.14em}
@@ -719,12 +737,39 @@
                 <div class="elite-plan"><b>CENIT Dominio</b><span><s>$799/mes · $7,990/año</s><br><span class="free">GRATIS en modo prueba</span></span></div>
               </div>
               <div class="elite-actions">
-                <button class="btn btn-gold" id="download-app" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>Descargar CENIT gratis</button>
+                <button class="btn btn-gold" id="download-app" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg><span id="download-app-label">Instalar CENIT gratis</span></button>
                 <a class="btn btn-ghost-dark" href="#ranking">Entrar en modo prueba</a>
-                <button class="btn btn-ghost-dark" id="install-app" type="button">Añadir a pantalla de inicio</button>
+                <button class="btn btn-ghost-dark" id="install-app" type="button">Cómo instalar paso a paso</button>
               </div>
               <p class="elite-feedback" id="download-feedback" role="status" aria-live="polite"></p>
-              <p class="elite-note">En el teléfono: abre el menú del navegador y toca «Añadir a pantalla de inicio» para tener CENIT como app. Instalable como app web (PWA), sin tiendas ni APK. Android: menú ⋮ → «Instalar app» / «Añadir a pantalla de inicio». iPhone: Compartir → «Añadir a pantalla de inicio». Activación regular de referencia: $500 único; en modo prueba no se cobra nada.</p>
+              <div class="install-guide" id="install-guide" aria-labelledby="install-guide-title">
+                <div class="install-guide-head">
+                  <img src="data:image/png;base64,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" alt="Logo oficial de CENIT">
+                  <div>
+                    <h3 id="install-guide-title">Instala CENIT en tu teléfono</h3>
+                    <p>Queda como app en tu pantalla de inicio, con el logo de CENIT. Sin tiendas y sin pagar nada en modo prueba.</p>
+                  </div>
+                </div>
+                <div class="install-platforms">
+                  <div class="install-platform" id="install-android">
+                    <h4>Android <span class="your-phone">TU TELÉFONO</span></h4>
+                    <ol class="install-steps">
+                      <li><span>Toca el menú <span class="menu-dots" aria-label="tres puntos">⋮</span> arriba a la derecha de Chrome.</span></li>
+                      <li><span>Toca <b>«Instalar app»</b> — o <b>«Añadir a pantalla de inicio»</b> si es lo que sale.</span></li>
+                      <li><span>Confirma <b>«Instalar»</b>. CENIT aparece en tu pantalla con su logo.</span></li>
+                    </ol>
+                  </div>
+                  <div class="install-platform" id="install-ios">
+                    <h4>iPhone <span class="your-phone">TU TELÉFONO</span></h4>
+                    <ol class="install-steps">
+                      <li><span>Abre CENIT en <b>Safari</b> y toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li>
+                      <li><span>Baja en la lista y toca <b>«Añadir a pantalla de inicio»</b>.</span></li>
+                      <li><span>Toca <b>«Añadir»</b>. CENIT aparece en tu pantalla con su logo.</span></li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+              <p class="elite-note">Instalable como app web (PWA), sin tiendas ni APK. Activación regular de referencia: $500 único; en modo prueba no se cobra nada.</p>
             </div>
             <div class="phone" aria-hidden="true">
               <div class="phone-screen">
@@ -1442,35 +1487,74 @@
 
       function initDownload() {
         var feedback = document.getElementById('download-feedback');
+        var installBtn = document.getElementById('download-app');
+        var installLabel = document.getElementById('download-app-label');
+        var guide = document.getElementById('install-guide');
         var deferred = null;
-        window.addEventListener('beforeinstall' + 'pro' + 'mpt', function(e){ e.preventDefault(); deferred = e; });
-        document.getElementById('download-app').addEventListener('click', function(){
-          var guide = 'CENIT · TARJETA ELITE DE DESCARGA\n' +
-            'Full acceso gratis · Modo prueba\n\n' +
-            'PLANES INCLUIDOS EN MODO PRUEBA\n' +
-            '- CENIT Radar ($149/mes, $1,490/ano): GRATIS en modo prueba. Radar de 78 municipios y ranking por prioridad.\n' +
-            '- CENIT Pro ($349/mes, $3,490/ano): GRATIS en modo prueba. Radar por ZIP, brief territorial y calculadora.\n' +
-            '- CENIT Dominio ($799/mes, $7,990/ano): GRATIS en modo prueba. Herramientas completas de operacion. Activacion regular de referencia: $500 unico; en modo prueba no se cobra.\n\n' +
-            'COMO ENTRAR\n1. Abre el link de CENIT que te compartieron.\n2. Toca "Entrar en modo prueba" o "Abrir radar".\n3. En el telefono, usa "Anadir a pantalla de inicio" para tenerla como app.\n\n' +
-            'Datos: snapshot del 19 sep 2026 · FEMA DR-4339 / DR-4671 · ACS 2022. La senal describe una zona; no garantiza trabajos.';
-          var blob = new Blob([guide], { type: 'text/plain;charset=utf-8' });
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement('a');
-          link.href = url; link.download = 'cenit-modo-prueba-guia.txt';
-          document.body.appendChild(link); link.click(); document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-          feedback.textContent = 'Descargado. Tu full acceso gratis ya está activo en esta página: entra en modo prueba.';
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        if (isIOS) document.getElementById('install-ios').classList.add('recommended');
+        if (isAndroid) document.getElementById('install-android').classList.add('recommended');
+        var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (standalone) {
+          installLabel.textContent = 'CENIT ya está instalada';
+          feedback.textContent = 'Ya estás dentro de la app CENIT instalada. Full acceso gratis en modo prueba.';
+        }
+        try {
+          fetch('manifest.webmanifest', { method: 'HEAD' }).then(function(res) {
+            if (!res.ok) return;
+            var link = document.querySelector('link[rel="manifest"]');
+            if (link) link.setAttribute('href', 'manifest.webmanifest');
+          }).catch(function() {});
+        } catch (e) {}
+        window.addEventListener('beforeinstall' + 'pro' + 'mpt', function(e) {
+          e.preventDefault();
+          deferred = e;
+          if (!standalone) feedback.textContent = 'Tu navegador permite instalarla ahora: toca «Instalar CENIT gratis».';
         });
-        document.getElementById('install-app').addEventListener('click', function(){
+        window.addEventListener('appinstalled', function() {
+          deferred = null;
+          standalone = true;
+          installLabel.textContent = 'CENIT ya está instalada';
+          feedback.textContent = 'CENIT instalada. Ábrela desde tu pantalla de inicio, con su logo.';
+        });
+        function showGuide(message) {
+          feedback.textContent = message;
+          guide.classList.add('flash');
+          guide.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.setTimeout(function() { guide.classList.remove('flash'); }, 2600);
+        }
+        installBtn.addEventListener('click', function() {
+          if (standalone) {
+            feedback.textContent = 'Ya estás dentro de la app CENIT instalada. Full acceso gratis en modo prueba.';
+            return;
+          }
           if (deferred) {
-            deferred['pro' + 'mpt']();
-            deferred.userChoice.then(function(){ deferred = null; });
+            var promptEvent = deferred;
+            deferred = null;
+            promptEvent['pro' + 'mpt']();
+            promptEvent.userChoice.then(function(choice) {
+              if (choice && choice.outcome === 'accepted') {
+                feedback.textContent = 'Instalando CENIT… en segundos queda en tu pantalla de inicio.';
+              } else {
+                showGuide('Instalación cancelada. Cuando quieras, sigue estos pasos y CENIT queda como app:');
+              }
+            }).catch(function() {
+              showGuide('Sigue estos pasos y CENIT queda como app en tu pantalla de inicio:');
+            });
+          } else if (isIOS) {
+            showGuide('En iPhone se instala desde Safari: Compartir → «Añadir a pantalla de inicio». Aquí va paso a paso:');
+          } else if (isAndroid) {
+            showGuide('Tu navegador no ofreció la instalación automática. Hazlo en 3 toques desde el menú ⋮:');
           } else {
-            feedback.textContent = 'Android: menú ⋮ → «Instalar app» o «Añadir a pantalla de inicio». iPhone: Compartir → «Añadir a pantalla de inicio». CENIT queda como app, sin tienda.';
+            showGuide('Instálala desde tu teléfono en 3 toques. Aquí va paso a paso para Android y iPhone:');
           }
         });
+        document.getElementById('install-app').addEventListener('click', function() {
+          showGuide('Así se instala CENIT como app, con su logo en tu pantalla de inicio:');
+        });
       }
-
       function initStorm() {
         var banner = document.getElementById('alerta-tormenta');
         var text = document.getElementById('storm-text');
